@@ -1,0 +1,53 @@
+---
+// Port of Framer "TunnelTextSection": camera flies through 8 objects while the headline rises and leaves.
+import mark from '../data/tunnel-mark';
+
+const text = 'Collaborations for Excellence.';
+// [file, pixel aspect, layout {x,y,r,w,h}] — layout slots from the original component (LAYOUT[0..7]).
+const shots: [string, number, number[]][] = [
+  ['shot-1', 273 / 205, [-30, -12, -3, 22, 27.5]],
+  ['shot-2', 273 / 205, [30, 12, 2.5, 28, 19]],
+  ['shot-3', 273 / 205, [-24, 16, 2, 20, 20]],
+  ['shot-4', 273 / 205, [28, -16, -2, 18, 27]],
+  ['shot-5', 273 / 205, [-32, -2, -2.5, 26, 17.5]],
+  ['shot-6', 273 / 205, [20, -20, 3, 22, 27.5]],
+  ['shot-7', 1024 / 768, [-18, -20, 1.5, 24, 16]],
+  ['shot-8', 1024 / 768, [32, 4, -3, 20, 25]],
+];
+const box = (ratio: number, w: number, h: number, grow: number, max: number) => {
+  let bw = Math.sqrt(w * h * ratio) * grow, bh = Math.sqrt((w * h) / ratio) * grow;
+  const fit = Math.min(1, max / bw, max / bh);
+  return [bw * fit, bh * fit].map((v) => +v.toFixed(3));
+};
+---
+
+<section class="tunnel" aria-label={text} data-tunnel>
+  <div class="tunnel-stage">
+    <div class="tunnel-logo" aria-hidden="true">
+      <svg preserveAspectRatio="none">
+        <path d={mark} fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round" />
+      </svg>
+    </div>
+    {shots.map(([file, ratio, L], i) => {
+      const [w, h] = box(ratio, L[3], L[4], 1, 44);
+      const [wp, hp] = box(ratio, L[3], L[4], 1.8, 80);
+      return (
+        <div
+          class="shot"
+          aria-hidden="true"
+          data-l={L.join(',')}
+          style={`--w:${w}vw;--h:${h}vw;--wp:${wp}vw;--hp:${hp}vw;z-index:${Math.round(1000 - 95 * i)}`}
+        >
+          <img src={`/images/${file}.webp`} alt="" loading="lazy" decoding="async" draggable="false" />
+        </div>
+      );
+    })}
+    <div class="tunnel-text">
+      <h2 aria-label={text}>
+        {text.split(' ').map((w) => (
+          <span class="tw-mask" aria-hidden="true"><span class="tw">{w}</span></span>
+        ))}
+      </h2>
+    </div>
+  </div>
+</section>

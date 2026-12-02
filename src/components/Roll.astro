@@ -1,0 +1,8 @@
+---
+// Port of Framer "RollingLabel": each letter rolls up on hover of the closest link/button.
+const { text, class: cls = '' } = Astro.props as { text: string; class?: string };
+---
+
+<span class={`rl ${cls}`}><span class="sr-only">{text}</span>{[...text].map((ch, i) => (
+  <span class="rl-c" style={`--i:${i}`} aria-hidden="true"><span class="ghost">{ch}</span><span class="a">{ch}</span><span class="b">{ch}</span></span>
+))}</span>

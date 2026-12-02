@@ -1,0 +1,303 @@
+---
+import Layout from '../layouts/Layout.astro';
+import RevealText from '../components/RevealText.astro';
+import MaskText from '../components/MaskText.astro';
+import Tunnel from '../components/Tunnel.astro';
+import Button from '../components/Button.astro';
+import Roll from '../components/Roll.astro';
+import iconEfficiency from '../../public/icons/efficiency.svg?raw';
+import iconTrust from '../../public/icons/trust.svg?raw';
+import iconQuality from '../../public/icons/quality.svg?raw';
+import { site, services, about, values, testimonials, stats, location, team, properties, LIVE } from '../data/site';
+
+const icons: Record<string, string> = { efficiency: iconEfficiency, trust: iconTrust, quality: iconQuality };
+const chars = (w: string, start: number) => [...w].map((c, i) => ({ c, d: (start + i * 0.03).toFixed(2) }));
+const starts = [1, 0.85, 0.85];
+// Only three testimonials exist, so each marquee copy shows them twice to fill wide screens.
+const cards = [...testimonials, ...testimonials];
+---
+
+<Layout>
+  <h1 class="sr-only">Alpha Group – Real Estate & Facility Management in Qatar</h1>
+
+  <!-- Hero: VideoGrow + Hero Text Animation. Footage: Pexels (free licence), clips 37979791 and 35515942. -->
+  <section class="hero">
+    <div class="vg" data-vg data-src="/videos/doha-timelapse.mp4" data-src-phone="/videos/doha-timelapse-mobile.mp4" role="img" aria-label="Timelapse of the Doha West Bay skyline">
+      <div class="vg-mask">
+        <picture>
+          <source media="(max-width: 809.98px)" srcset="/images/hero-mobile.webp" />
+          <img src="/images/hero.webp" alt="" aria-hidden="true" fetchpriority="high" />
+        </picture>
+        <video muted loop playsinline preload="auto" aria-hidden="true"></video>
+      </div>
+    </div>
+    <div class="hero-text" data-hero data-v="1">
+      <div class="hero-row">
+        <p class="hero-word hw1" aria-label="Alpha">{chars('ALPHA', 0.4).map((x) => <span class="hc" aria-hidden="true" style={`--d:${x.d}s`}>{x.c}</span>)}</p>
+        <p class="hero-word hw2" aria-label="Group">{chars('GROUP', 0.6).map((x) => <span class="hc" aria-hidden="true" style={`--d:${x.d}s`}>{x.c}</span>)}</p>
+        <div class="hero-tagline">
+          <MaskText text="Real Estate and Facility Management Solutions in Qatar" tag="p" p1 wrap manual fromY={100} stagger={0.02} delay={1.2} />
+          <span class="hero-btn">
+            <Button href="#services" text="Explore Our Services" class="desk-only" />
+            <Button href="#services" text="Our Services" class="phone-only" />
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trigger" id="logotrigger"></div>
+
+  <section class="big-text big-1">
+    <RevealText text="Diversified" phone={{ size: 44, ls: '-1.1px', lh: 1, side: 12 }} side={48} color="var(--cream)" />
+    <RevealText text="services for your real estate needs. Elevated standards that actualize your dreams." align="right" phone={{ size: 44, ls: '-1.1px', lh: 1, side: 12 }} side={48} color="var(--cream)" />
+  </section>
+
+  <div class="pi-section" data-navfade>
+    <div class="pi-wrap" data-pi-wrap>
+      <div class="pi" data-pi data-i="15" data-mode="scale" data-s0="0.9">
+        <div class="pi-move"><img src="/images/parallax-1.webp" alt="Aerial view of a stadium and the surrounding district in Qatar" loading="lazy" decoding="async" /></div>
+      </div>
+    </div>
+    <div class="img-info" data-appear><span class="info-num">Real Estate</span><span class="info-text">Qatar</span></div>
+  </div>
+
+  <section class="head-text" id="services">
+    <div class="menu-title" data-appear><span class="mt-num">{services.length}</span><span class="mt-text">Services</span></div>
+    <MaskText text="Our Services" size={80} ls="-0.0125em" class="desk-only" />
+    <MaskText text="Our Services" size={36} fixed ls="-1px" align="right" class="phone-only" />
+  </section>
+
+  <section class="apt-section">
+    <div class="apt-grid">
+      {services.map((s) => (
+        <div class="apt-item" data-navfade>
+          <a class={`apt apt-${s.variant.toLowerCase()}`} href={`${LIVE}/${s.slug}/`} data-cursor="View Service">
+            <div class="apt-img">
+              <div class="apt-frame" data-pi data-i="8" data-mode="plain" data-rev>
+                <div class="pi-move"><img src={`/images/${s.slug}.webp`} alt={s.alt} loading="lazy" decoding="async" /></div>
+              </div>
+            </div>
+            <div class="apt-row">
+              <MaskText text={s.name} size={24} ls="0em" fromY={50} stagger={0.07} phone={{ size: 22 }} />
+              <div class="apt-details" data-appear data-thr=".5" style="--ad:.1s;--dur:.4s">
+                {s.tags.map((t) => <span class="chip chip-pill"><span class="chip-t">{t}</span></span>)}
+              </div>
+            </div>
+          </a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="duo about" id="about">
+    <MaskText text="About Us" size={150} ls="-0.02em" fromY={480} pad={60} phone={{ size: 56, ls: '-1.1px', delay: 0.1 }} />
+    <div class="duo-row">
+      <div class="duo-text" data-navfade>
+        <MaskText text={about} tag="p" p1 wrap fromY={100} stagger={0.02} />
+        <span data-appear><Button href={`${LIVE}/about-us/`} text="Read More" /></span>
+      </div>
+      <div class="duo-img">
+        <div class="duo-frame about-frame" data-navfade>
+          <div class="pi" data-pi data-i="8" data-mode="scroll">
+            <div class="pi-move"><img src="/images/about.webp" alt="Aerial view of the Ras Laffan industrial area in northern Qatar" loading="lazy" decoding="async" /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="head-text" id="team">
+    <div class="menu-title" data-appear><span class="mt-num">{team.length}</span><span class="mt-text">Leadership</span></div>
+    <MaskText text="Meet Our Team" size={80} ls="-0.0125em" class="desk-only" />
+    <MaskText text="Our Team" size={36} fixed ls="-1px" align="right" class="phone-only" />
+  </section>
+
+  <section class="apt-section team-section">
+    <div class="team-grid">
+      {team.map((m, i) => (
+        <div class="apt team-card" data-navfade>
+          <div class="apt-img">
+            <div class="apt-frame" data-pi data-i="8" data-mode="plain" data-rev>
+              <div class="pi-move"><img src={`/images/${m.photo}.webp`} alt={`Portrait of ${m.name}, ${m.role}`} loading="lazy" decoding="async" /></div>
+            </div>
+          </div>
+          <div class="apt-row">
+            <MaskText text={m.name} tag="h3" size={24} wrap ls="0em" fromY={50} stagger={0.04} delay={0.2 + i * 0.1} phone={{ size: 18 }} />
+            <div class="apt-details" data-appear data-thr=".5" style={`--ad:${0.1 + i * 0.1}s;--dur:.4s`}><span class="chip chip-pill"><span class="chip-t">{m.role}</span></span></div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <Tunnel />
+
+  <div class="trigger" id="colortrigger"></div>
+
+  <section class="big-text big-2">
+    <RevealText text="We take great pride" phone={{ size: 44, ls: '-1.1px', lh: 1, side: 12 }} side={48} color="var(--ink)" />
+    <RevealText text="in our commitment to customer satisfaction, transparency and ethical business practices." align="right" phone={{ size: 44, ls: '-1.1px', lh: 1, side: 12 }} side={48} color="var(--ink)" />
+  </section>
+
+  <div class="pi-section pi-c" data-navfade>
+    <div class="pi-wrap" data-pi-wrap>
+      <div class="pi" data-pi data-i="15" data-mode="scale" data-s0="0.9">
+        <div class="pi-move"><img src="/images/parallax-2.webp" alt="Aerial view of a waterfront residential district in Qatar" loading="lazy" decoding="async" /></div>
+      </div>
+    </div>
+    <div class="img-info" data-appear><span class="info-num">Facility Management</span><span class="info-text">Qatar</span></div>
+  </div>
+
+  <section class="head-text head-philo" id="values">
+    <MaskText text="Our Values" size={80} ls="-0.025em" phone={{ size: 36, ls: '-0.9px' }} />
+  </section>
+
+  <section class="philosophy" data-philo>
+    <div class="boxes">
+      {values.map((b, i) => (
+        <div class={`box box-${i + 1}`} data-navfade data-appear data-thr="0" style={`--ad:${i ? 0.1 : 0}s;--dur:1s`}>
+          <div class="box-top">
+            <div class={`box-icon box-icon-${i + 1}`} set:html={icons[b.icon]} />
+            <span class="box-num">{i + 1}</span>
+          </div>
+          <div class="box-text">
+            <RevealText text={b.title} tag="h3" p1 start={starts[i]} color="currentColor" />
+            <RevealText text={b.text} size={20} lh={1.2} ls="0em" end={0.5} phone={{ size: 15, lh: 1.2, ls: '0em' }} color="currentColor" />
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="reviews">
+    <div class="ticker rr-ticker" data-ticker>
+      <ul>
+        <li>
+          <div class="rr-text">
+            <MaskText text="Testimonials" size={80} ls="-0.025em" fromY={210} stagger={0.1} phone={{ min: 36 }} />
+            <span class="rr-ind" data-appear><span class="indicator">{testimonials.length}</span></span>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="cards-marquee">
+      <div class="cards-track">
+        {[0, 1].map((copy) => cards.map((r, k) => (
+          <article class="review" aria-hidden={copy || k >= testimonials.length ? 'true' : undefined}>
+            <div class="review-main">
+              <div class="review-top"><span class="review-topic">{r.topic}</span></div>
+              {copy ? <p class="review-text">“{r.text}”</p> : <MaskText text={`“${r.text}”`} tag="p" size={24} wrap lh="1.2em" ls="-0.2px" fromY={100} stagger={0.02} phone={{ size: 18 }} class="review-text" />}
+            </div>
+            <div class="review-author">
+              <span class="avatar" aria-hidden="true">{r.name[0]}</span>
+              <p>{r.name}</p>
+            </div>
+          </article>
+        )))}
+      </div>
+    </div>
+    <dl class="rating">
+      {stats.map((s) => (
+        <div class="stat">
+          <dt class="stat-l">{s.label}</dt>
+          <dd class="stat-v">{s.href ? <a href={s.href} target="_blank" rel="noopener">{s.value}</a> : s.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="head-text head-props" id="properties">
+    <div class="menu-title" data-appear><span class="mt-num">{properties.length}</span><span class="mt-text">For Rent</span></div>
+    <MaskText text="Properties" size={80} ls="-0.0125em" class="desk-only" />
+    <MaskText text="Properties" size={36} fixed ls="-1px" align="right" class="phone-only" />
+  </section>
+
+  <section class="apt-section props-section">
+    <div class="props-grid">
+      {properties.map((p) => (
+        <div class="apt-item" data-navfade>
+          <a class="apt prop" href={p.url} data-cursor="View Property">
+            <div class="apt-img">
+              <div class="apt-frame" data-pi data-i="8" data-mode="plain" data-rev>
+                <div class="pi-move"><img src={`/images/${p.photo}.webp`} alt={p.alt} loading="lazy" decoding="async" /></div>
+              </div>
+            </div>
+            <div class="apt-row">
+              <MaskText text={`${p.name}, ${p.place}`} size={24} ls="0em" fromY={50} stagger={0.07} phone={{ size: 22 }} />
+              <div class="apt-details" data-appear data-thr=".5" style="--ad:.1s;--dur:.4s">
+                <span class="chip chip-price"><span class="chip-t">{p.price}</span></span>
+                {p.specs.map((t) => <span class="chip chip-pill"><span class="chip-t">{t}</span></span>)}
+              </div>
+            </div>
+          </a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="duo locations" id="location">
+    <MaskText text="Location" size={150} ls="-0.02em" fromY={230} phone={{ size: 56, ls: '-1.1px' }} />
+    <div class="duo-row">
+      <div class="duo-text" data-navfade>
+        <MaskText text={location} tag="p" p1 wrap fromY={100} stagger={0.02} />
+        <span data-appear><Button href={`${LIVE}/contact/`} text="Contact Us" variant="dark" /></span>
+      </div>
+      <div class="duo-img">
+        <div class="duo-frame loc-frame" data-navfade>
+          <div class="pi" data-pi data-i="8" data-mode="scroll">
+            <div class="pi-move"><img src="/images/location.webp" alt="Covered walkway of a staff accommodation block from Alpha Group's listings" loading="lazy" decoding="async" /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-wrap" id="contact">
+    <div class="footer" data-footer>
+      <div class="f-cols">
+        <div class="f-left">
+          <div class="f-col">
+            <div class="menu-title" data-appear data-thr=".5" style="--ad:.1s;--dur:.4s"><span class="mt-num">1</span><span class="mt-text">Menu</span></div>
+            <div class="f-links">
+              <a href="#services"><Roll text="Services" /></a>
+              <a href="#about"><Roll text="About" /></a>
+              <a href="#values"><Roll text="Values" /></a>
+            </div>
+          </div>
+          <div class="f-col">
+            <div class="menu-title" data-appear data-thr=".5" style="--ad:.2s;--dur:.4s"><span class="mt-num">2</span><span class="mt-text">Company</span></div>
+            <div class="f-links">
+              <a href="#team"><Roll text="Our Team" /></a>
+              <a href="#properties"><Roll text="Properties" /></a>
+              <a href={`${LIVE}/career/`}><Roll text="Career" /></a>
+            </div>
+          </div>
+        </div>
+        <div class="f-col f-right">
+          <div class="menu-title" data-appear data-thr=".5" style="--ad:.3s;--dur:.4s"><span class="mt-num">3</span><span class="mt-text">Contact</span></div>
+          <div class="f-links">
+            <a href={`mailto:${site.email}`}><Roll text={site.email} /></a>
+            <a href={`tel:${site.phone.replace(/\s/g, '')}`}><Roll text={site.phone} /></a>
+            <a href={`tel:${site.mobile.replace(/\s/g, '')}`}><Roll text={site.mobile} /></a>
+          </div>
+        </div>
+      </div>
+      <div class="f-logo" aria-label="Alpha Qatar" role="img">
+        <div class="f-logo-track">
+          {[0, 1, 2].map(() => (
+            <span class="f-mark">ALPHA QATAR</span>
+          ))}
+        </div>
+      </div>
+      <div class="f-bottom">
+        <p class="f-copy" data-appear data-thr=".5" style="--ad:.4s;--dur:.4s">©{new Date().getFullYear()} {site.name} · {site.company}</p>
+        <div class="f-legal">
+          <a href={site.iso9001} target="_blank" rel="noopener" data-appear data-thr=".5" style="--ad:.5s;--dur:.4s"><Roll text="ISO 9001:2015" /></a>
+          <a href={site.iso45001} target="_blank" rel="noopener" data-appear data-thr=".5" style="--ad:.6s;--dur:.4s"><Roll text="ISO 45001:2018" /></a>
+          <span class="f-made" data-appear data-thr=".5" style="--ad:.7s;--dur:.4s">Developed by Digitalbuddha</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</Layout>

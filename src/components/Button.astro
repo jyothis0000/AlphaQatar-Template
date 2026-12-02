@@ -1,0 +1,11 @@
+---
+// Port of Framer "Button": rolling label + arrow that slides out top-right while a twin slides in from bottom-left.
+import Roll from './Roll.astro';
+const { href, text, variant = 'white', class: cls = '' } = Astro.props as { href: string; text: string; variant?: 'white' | 'dark' | 'light'; class?: string };
+const arrow = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M 3 0 L 3 1 L 5.98 1 C 6.83 1 7.26 2.03 6.66 2.63 L 0 9.29 L 0.71 10 L 7.37 3.34 C 7.97 2.74 9 3.16 9 4.02 L 9 7 L 10 7 L 10 0 Z" fill="currentColor"/></svg>';
+---
+
+<a class={`btn btn-${variant} ${cls}`} href={href}>
+  <Roll text={text} />
+  <span class="btn-ico"><span class="a1" set:html={arrow} /><span class="a2" set:html={arrow} /></span>
+</a>

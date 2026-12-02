@@ -1,0 +1,67 @@
+/* Ports of the Framer code components' inline styles (see Tunnel/RevealText/MaskText). */
+
+/* ---------- DiagonalTextReveal ---------- */
+.dtr { --fs: var(--fs-d); --lh: var(--lh-d); --ls: var(--ls-d); --side: var(--side-d); width: 100%; padding: 0 var(--side); position: relative; left: calc(var(--fs) * var(--nudge)); }
+.dtr-t {
+  margin: 0; display: block; width: 100%;
+  font-size: var(--fs); line-height: var(--lh); letter-spacing: var(--ls); font-weight: 400;
+}
+.dtr .w { display: inline-block; margin-right: .25em; white-space: pre; opacity: .15; }
+.dtr .sp { font-size: 0; }
+@media (max-width: 809.98px) {
+  .dtr { --fs: var(--fs-p, var(--p1-size)); --ls: var(--ls-p, -0.2px); --lh: var(--lh-p, 1.2em); --side: var(--side-p, 0px); }
+}
+
+/* ---------- MaskedTextReveal ---------- */
+.mtr {
+  --fs: var(--fs-d); --ls: var(--ls-d); --lh: var(--lh-d);
+  margin: 0; padding: 0; display: flex; flex-wrap: nowrap; width: max-content; column-gap: .28em;
+  font-size: var(--fs); line-height: var(--lh); letter-spacing: var(--ls); font-weight: 400;
+  hyphens: manual; overflow-wrap: normal; word-break: normal;
+}
+.mtr.mtr-wrap { flex-wrap: wrap; width: 100%; }
+.mtr-mask {
+  display: inline-flex; overflow: hidden;
+  padding: 0 .06em var(--pad); margin: 0 -.06em calc(var(--pad) * -1);
+}
+.mtr-word {
+  display: inline-block; transform-origin: 50% 100%; will-change: transform;
+  transform: translateY(var(--fromY)) rotate(8deg);
+  transition: transform 1s cubic-bezier(0, .75, .25, .98) var(--d);
+}
+.mtr.is-in .mtr-word { transform: none; }
+.mtr-para { flex-basis: 100%; width: 100%; height: 1.2em; }
+@media (max-width: 809.98px) {
+  .mtr { --fs: var(--fs-p, var(--p1-size)); --ls: var(--ls-p, -0.2px); }
+  .mtr-word { transition-delay: var(--dp); }
+}
+
+/* ---------- TunnelText ---------- */
+.tunnel { position: relative; width: 100%; height: 500vh; }
+.tunnel-stage { position: sticky; top: 0; width: 100%; height: 100vh; overflow: hidden; visibility: hidden; }
+.tunnel-logo {
+  position: absolute; inset: 0; pointer-events: none; z-index: -100000; opacity: 0; visibility: hidden;
+  color: var(--cream);
+}
+.tunnel-logo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.shot {
+  position: absolute; left: 50%; top: 50%; width: var(--w); height: var(--h);
+  margin-left: calc(var(--w) / -2); margin-top: calc(var(--h) / -2);
+  overflow: hidden; border-radius: 2px; opacity: 0; visibility: hidden; will-change: transform, opacity;
+}
+.shot img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; }
+.tunnel-text {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  z-index: 3000; pointer-events: none; padding: 0 4vw; mix-blend-mode: difference;
+}
+.tunnel-text h2 {
+  margin: 0; display: flex; flex-wrap: wrap; justify-content: center; column-gap: .28em; text-align: center;
+  font-size: 100px; line-height: 1; letter-spacing: -2px; font-weight: 400; color: var(--cream);
+}
+.tw-mask { display: inline-flex; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.tw { display: inline-block; white-space: pre; transform-origin: 0 100%; will-change: transform; transform: translateY(115%) rotate(8deg); }
+@media (max-width: 809.98px) {
+  .tunnel { height: 450vh; }
+  .shot { --w: var(--wp); --h: var(--hp); }
+  .tunnel-text h2 { font-size: 44px; letter-spacing: -0.8px; }
+}

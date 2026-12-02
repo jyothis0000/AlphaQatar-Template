@@ -1,0 +1,45 @@
+---
+// Port of Framer "DiagonalTextReveal": words fade 0.15 -> 1 along a diagonal as the block scrolls through.
+interface Props {
+  text: string;
+  tag?: string;
+  align?: 'left' | 'right';
+  size?: number; // fluid size at 1600px page width (ignored when p1)
+  p1?: boolean; // shared P1 text style
+  lh?: number;
+  ls?: string; // em
+  side?: number; // fluid side padding at 1600 (min = px)
+  start?: number;
+  end?: number;
+  color?: string;
+  phone?: { size: number; ls?: string; lh?: number; side?: number };
+  class?: string;
+}
+const {
+  text, tag: Tag = 'div', align = 'left', size = 125, p1 = false, lh = 0.95, ls = '-0.024em', side = 0,
+  start = 0.85, end = 0.4, color = 'currentColor', phone, class: cls = '',
+} = Astro.props;
+
+const words = text.trim().split(' ');
+const fs = p1 ? 'var(--p1-size)' : `calc(var(--pw) * ${(size / 1600).toFixed(6)})`;
+const vars = [
+  `--fs-d:${fs}`,
+  `--lh-d:${p1 ? '1.2em' : lh}`,
+  `--ls-d:${p1 ? '-0.2px' : ls}`,
+  `--side-d:${side ? `max(${side}px, calc(var(--pw) * ${side / 1600}))` : '0px'}`,
+  `--nudge:${align === 'right' ? 0.25 : 0}`,
+  phone && !p1 ? `--fs-p:${phone.size}px` : p1 ? '' : `--fs-p:var(--fs-d)`,
+  phone?.ls ? `--ls-p:${phone.ls}` : '',
+  phone?.lh ? `--lh-p:${phone.lh}` : '',
+  phone?.side != null ? `--side-p:${phone.side}px` : '',
+  `color:${color}`,
+].filter(Boolean).join(';');
+---
+
+<div class={`dtr ${cls}`} style={vars} data-dtr data-start={start} data-end={end}>
+  <Tag class="dtr-t" style={`text-align:${align}`}>
+    {words.map((w, i) => (
+      <Fragment><span class="w">{w}</span>{i < words.length - 1 && <span class="sp"> </span>}</Fragment>
+    ))}
+  </Tag>
+</div>

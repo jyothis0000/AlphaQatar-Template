@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import '../styles/effects.css';
+import Roll from '../components/Roll.astro';
+import Button from '../components/Button.astro';
+import logo from '../../public/icons/logo.svg?raw';
+import { site, nav } from '../data/site';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:image" content="/images/hero.webp" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Licensed fonts (Lay Grotesk, EL PACRE) carried over from the Casa Momo design; buy a licence for Alpha Group's domain or swap them -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/lay-grotesk.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/el-pacre.woff2" />
+    <script is:inline>
+      // --pw = page width without scrollbar (ScrollEffects' page-width var)
+      const setPw = () => document.documentElement.style.setProperty('--pw', document.documentElement.clientWidth + 'px');
+      setPw(); addEventListener('resize', setPw); addEventListener('DOMContentLoaded', setPw);
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav-bar" data-state="off">
+      <!-- Desktop / tablet -->
+      <div class="nav-logo">
+        <a href="/" aria-label={`${site.name} – Home`} set:html={logo} />
+      </div>
+      <nav class="nav-menu" aria-label="Main">
+        <div class="nav-pill">
+          {nav.map((l) => <a href={l.href} class="nav-link"><Roll text={l.label} /></a>)}
+        </div>
+        <span class="nav-book"><Button href="#contact" text="Get In Touch" variant="white" /></span>
+      </nav>
+
+      <!-- Phone -->
+      <div class="m-nav">
+        <a href="/" class="m-nav-logo" aria-label={`${site.name} – Home`} set:html={logo} />
+        <div class="m-menu-btn" role="button" tabindex="0" aria-expanded="false" aria-controls="m-overlay">
+          <span class="rl rl-swap"><span class="sr-only">Menu</span>
+            <span class="rl-w rl-w1" aria-hidden="true">{[...'Menu'].map((c, i) => <span class="rl-c" style={`--i:${i}`}><span class="ghost">{c}</span><span class="a">{c}</span></span>)}</span>
+            <span class="rl-w rl-w2" aria-hidden="true">{[...'Close'].map((c, i) => <span class="rl-c" style={`--i:${i}`}><span class="ghost">{c}</span><span class="a">{c}</span></span>)}</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <div class="m-overlay" id="m-overlay">
+      <nav aria-label="Mobile">
+        {[...nav, { label: 'Get In Touch', href: '#contact' }].map((l, k) => (
+          <a href={l.href}><span class="rl rl-show">
+            <span class="sr-only">{l.label}</span>
+            {[...l.label].map((c, i, a) => <span class="rl-c" aria-hidden="true" style={`--in:${(k * 0.1 + i * 0.01).toFixed(2)}s;--out:${((a.length - 1 - i) * 0.01).toFixed(2)}s`}><span class="ghost">{c}</span><span class="a">{c}</span></span>)}
+          </span></a>
+        ))}
+      </nav>
+    </div>
+
+    <main id="main"><slot /></main>
+    <slot name="after" />
+
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>
