@@ -68,11 +68,12 @@ export function initVideoGrow() {
     if (p >= 1 && f >= 1) off();
   });
 
-  // Hero dims and grows slightly as the first big text scrolls in (Framer scroll-target FX).
+  // Footage dims and the hero grows slightly as the first big text scrolls in (Framer scroll-target FX).
+  // Only the footage fades: the ALPHA / GROUP lettering stays solid so it reads when scrolling back up.
   const hero = wrap.closest<HTMLElement>('.hero')!;
   whileVisible(hero, () => {
     const q = clamp01(-hero.getBoundingClientRect().top / innerHeight);
-    hero.style.opacity = String(1 - 0.8 * q);
+    wrap.style.opacity = String(1 - 0.6 * q);
     hero.style.transform = q ? `scale(${1 + 0.03 * q})` : '';
   }, '0px');
 }

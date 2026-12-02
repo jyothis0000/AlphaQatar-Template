@@ -13,6 +13,12 @@ import { site, services, about, values, testimonials, stats, location, team, pro
 const icons: Record<string, string> = { efficiency: iconEfficiency, trust: iconTrust, quality: iconQuality };
 const chars = (w: string, start: number) => [...w].map((c, i) => ({ c, d: (start + i * 0.03).toFixed(2) }));
 const starts = [1, 0.85, 0.85];
+// Lucide icons (ISC): map-pin, bed-double, bath
+const ico = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const pin = ico('<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>');
+const bed = ico('<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/>');
+const bath = ico('<path d="M10 4 8 6"/><path d="M17 19v2"/><path d="M2 12h20"/><path d="M7 19v2"/><path d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>');
+const arrow = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M 3 0 L 3 1 L 5.98 1 C 6.83 1 7.26 2.03 6.66 2.63 L 0 9.29 L 0.71 10 L 7.37 3.34 C 7.97 2.74 9 3.16 9 4.02 L 9 7 L 10 7 L 10 0 Z" fill="currentColor"/></svg>';
 // Only three testimonials exist, so each marquee copy shows them twice to fill wide screens.
 const cards = [...testimonials, ...testimonials];
 ---
@@ -56,7 +62,7 @@ const cards = [...testimonials, ...testimonials];
   <div class="pi-section" data-navfade>
     <div class="pi-wrap" data-pi-wrap>
       <div class="pi" data-pi data-i="15" data-mode="scale" data-s0="0.9">
-        <div class="pi-move"><img src="/images/parallax-1.webp" alt="Aerial view of a stadium and the surrounding district in Qatar" loading="lazy" decoding="async" /></div>
+        <div class="pi-move"><img src="/images/parallax-1.webp" alt="Aerial view of the West Bay towers in Doha on their peninsula" loading="lazy" decoding="async" /></div>
       </div>
     </div>
     <div class="img-info" data-appear><span class="info-num">Real Estate</span><span class="info-text">Qatar</span></div>
@@ -68,25 +74,23 @@ const cards = [...testimonials, ...testimonials];
     <MaskText text="Our Services" size={36} fixed ls="-1px" align="right" class="phone-only" />
   </section>
 
-  <section class="apt-section">
-    <div class="apt-grid">
-      {services.map((s) => (
-        <div class="apt-item" data-navfade>
-          <a class={`apt apt-${s.variant.toLowerCase()}`} href={`${LIVE}/${s.slug}/`} data-cursor="View Service">
-            <div class="apt-img">
-              <div class="apt-frame" data-pi data-i="8" data-mode="plain" data-rev>
-                <div class="pi-move"><img src={`/images/${s.slug}.webp`} alt={s.alt} loading="lazy" decoding="async" /></div>
-              </div>
-            </div>
-            <div class="apt-row">
-              <MaskText text={s.name} size={24} ls="0em" fromY={50} stagger={0.07} phone={{ size: 22 }} />
-              <div class="apt-details" data-appear data-thr=".5" style="--ad:.1s;--dur:.4s">
-                {s.tags.map((t) => <span class="chip chip-pill"><span class="chip-t">{t}</span></span>)}
-              </div>
-            </div>
+  <!-- Services: numbered list; on desktop the hovered row's photo follows the pointer -->
+  <section class="svc-section" data-svc>
+    <ul class="svc-list">
+      {services.map((s, i) => (
+        <li class="svc-row" data-navfade>
+          <a class="svc" href={`${LIVE}/${s.slug}/`} data-cursor="View Service" data-i={i}>
+            <span class="svc-num">{String(i + 1).padStart(2, '0')}</span>
+            <MaskText text={s.name} tag="h3" size={72} ls="-0.02em" fromY={120} stagger={0.06} wrap phone={{ size: 26, ls: '-0.5px' }} class="svc-name" />
+            <span class="svc-tags" data-appear data-thr=".5" style="--ad:.2s;--dur:.6s">{s.tags.map((t) => <span class="chip chip-pill"><span class="chip-t">{t}</span></span>)}</span>
+            <span class="svc-thumb"><img src={`/images/${s.slug}.webp`} alt="" loading="lazy" decoding="async" /></span>
+            <span class="svc-arrow" set:html={arrow} />
           </a>
-        </div>
+        </li>
       ))}
+    </ul>
+    <div class="svc-preview" aria-hidden="true">
+      {services.map((s) => <img src={`/images/${s.slug}.webp`} alt="" loading="lazy" decoding="async" />)}
     </div>
   </section>
 
@@ -100,7 +104,7 @@ const cards = [...testimonials, ...testimonials];
       <div class="duo-img">
         <div class="duo-frame about-frame" data-navfade>
           <div class="pi" data-pi data-i="8" data-mode="scroll">
-            <div class="pi-move"><img src="/images/about.webp" alt="Aerial view of the Ras Laffan industrial area in northern Qatar" loading="lazy" decoding="async" /></div>
+            <div class="pi-move"><!-- Photo: Unsplash (Unsplash License) unsplash.com/photos/VgATwaldKuI --><img src="/images/about.webp" alt="Doha West Bay skyline with the Tornado Tower and Burj Doha across the bay" loading="lazy" decoding="async" /></div>
           </div>
         </div>
       </div>
@@ -116,7 +120,7 @@ const cards = [...testimonials, ...testimonials];
   <section class="apt-section team-section">
     <div class="team-grid">
       {team.map((m, i) => (
-        <div class="apt team-card" data-navfade>
+        <div class="apt team-card" data-navfade data-tilt>
           <div class="apt-img">
             <div class="apt-frame" data-pi data-i="8" data-mode="plain" data-rev>
               <div class="pi-move"><img src={`/images/${m.photo}.webp`} alt={`Portrait of ${m.name}, ${m.role}`} loading="lazy" decoding="async" /></div>
@@ -143,7 +147,7 @@ const cards = [...testimonials, ...testimonials];
   <div class="pi-section pi-c" data-navfade>
     <div class="pi-wrap" data-pi-wrap>
       <div class="pi" data-pi data-i="15" data-mode="scale" data-s0="0.9">
-        <div class="pi-move"><img src="/images/parallax-2.webp" alt="Aerial view of a waterfront residential district in Qatar" loading="lazy" decoding="async" /></div>
+        <div class="pi-move"><img src="/images/parallax-2.webp" alt="The crescent-shaped Katara Towers on the Lusail waterfront" loading="lazy" decoding="async" /></div>
       </div>
     </div>
     <div class="img-info" data-appear><span class="info-num">Facility Management</span><span class="info-text">Qatar</span></div>
@@ -217,17 +221,20 @@ const cards = [...testimonials, ...testimonials];
     <div class="props-grid">
       {properties.map((p) => (
         <div class="apt-item" data-navfade>
-          <a class="apt prop" href={p.url} data-cursor="View Property">
-            <div class="apt-img">
+          <a class="prop" href={p.url} data-cursor="View Property" data-tilt>
+            <div class="apt-img prop-img">
               <div class="apt-frame" data-pi data-i="8" data-mode="plain" data-rev>
                 <div class="pi-move"><img src={`/images/${p.photo}.webp`} alt={p.alt} loading="lazy" decoding="async" /></div>
               </div>
+              <span class="prop-tag">For Rent</span>
+              <span class="prop-price">{p.price}</span>
             </div>
-            <div class="apt-row">
-              <MaskText text={`${p.name}, ${p.place}`} size={24} ls="0em" fromY={50} stagger={0.07} phone={{ size: 22 }} />
-              <div class="apt-details" data-appear data-thr=".5" style="--ad:.1s;--dur:.4s">
-                <span class="chip chip-price"><span class="chip-t">{p.price}</span></span>
-                {p.specs.map((t) => <span class="chip chip-pill"><span class="chip-t">{t}</span></span>)}
+            <div class="prop-body">
+              <span class="prop-place" set:html={`${pin}${p.place}, Qatar`} />
+              <MaskText text={p.name} tag="h3" size={32} ls="-0.02em" fromY={60} stagger={0.07} phone={{ size: 26, ls: '-0.5px' }} />
+              <div class="prop-foot" data-appear data-thr=".5" style="--ad:.15s;--dur:.5s">
+                <ul class="prop-specs">{p.specs.map((t, i) => <li set:html={`${i ? bath : bed}${t}`} />)}</ul>
+                <span class="prop-go" set:html={arrow} />
               </div>
             </div>
           </a>

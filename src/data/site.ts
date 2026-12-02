@@ -24,15 +24,14 @@ export const nav = [
   { label: 'Contact', href: '#contact' },
 ];
 
-// variant keeps the original card rhythm (square / wide) of the 2-column grid
 export const services = [
-  { name: 'Real Estate', slug: 'real-estate', tags: ['Leasing', 'Sales'], variant: 'Square', alt: 'Hand placing a small wooden house model among others on a table' },
-  { name: 'Facility Management', slug: 'facility-management', tags: ['Commercial', 'Educational', 'Residential'], variant: 'Horizontal', alt: 'Facility managers working on a large touch-screen control table' },
-  { name: 'Hospitality & Cleaning', slug: 'hospitality-cleaning', tags: ['Cleaning', 'Concierge'], variant: 'Horizontal', alt: 'Housekeeper making a bed with white linen in a bright guest room' },
-  { name: 'Maintenance Services', slug: 'maintenance-services', tags: ['Civil', 'MEP'], variant: 'Square', alt: 'Technicians on ropes maintaining the facade and windows of a building' },
-  { name: 'Car Services', slug: 'car-services', tags: ['Servicing', 'Repairs'], variant: 'Square', alt: 'Mechanic in a blue cap working on a car engine' },
-  { name: 'Laundry', slug: 'laundry', tags: ['Wash & Fold', 'Dry Cleaning'], variant: 'Horizontal', alt: 'Laundry worker loading white linen into an industrial washing machine' },
-  { name: 'Cafeteria', slug: 'cafeteria', tags: ['Hot Meals', 'Beverages'], variant: 'Horizontal', alt: 'Busy cafeteria counter with staff serving coffee and food' },
+  { name: 'Real Estate', slug: 'real-estate', tags: ['Leasing', 'Sales'], alt: 'Hand placing a small wooden house model among others on a table' },
+  { name: 'Facility Management', slug: 'facility-management', tags: ['Commercial', 'Educational', 'Residential'], alt: 'Technician in a hard hat and hi-vis vest servicing ceiling pipework in a commercial building' },
+  { name: 'Hospitality & Cleaning', slug: 'hospitality-cleaning', tags: ['Cleaning', 'Concierge'], alt: 'Housekeeper making a bed with white linen in a bright guest room' },
+  { name: 'Maintenance Services', slug: 'maintenance-services', tags: ['Civil', 'MEP'], alt: 'Technicians on ropes maintaining the facade and windows of a building' },
+  { name: 'Car Services', slug: 'car-services', tags: ['Servicing', 'Repairs'], alt: 'Mechanic in a blue cap working on a car engine' },
+  { name: 'Laundry', slug: 'laundry', tags: ['Wash & Fold', 'Dry Cleaning'], alt: 'Laundry worker loading white linen into an industrial washing machine' },
+  { name: 'Cafeteria', slug: 'cafeteria', tags: ['Hot Meals', 'Beverages'], alt: 'Busy cafeteria counter with staff serving coffee and food' },
 ];
 
 export const about = `Alpha Group is a renowned real estate and facility management company in Qatar, providing comprehensive solutions that include general maintenance, hospitality and cleaning services.

@@ -87,6 +87,51 @@ function initFooter() {
   });
 }
 
+/* ---------- Services: hovered row's photo follows the pointer with a little lag and tilt ---------- */
+function initServicePreview() {
+  const sec = document.querySelector<HTMLElement>('[data-svc]');
+  const box = sec?.querySelector<HTMLElement>('.svc-preview');
+  if (!sec || !box || !matchMedia('(pointer: fine)').matches) return;
+  const imgs = [...box.querySelectorAll('img')];
+  imgs.forEach((i) => (i.loading = 'eager')); // swap instantly on hover
+  let tx = 0, ty = 0, x = 0, y = 0, on = false;
+  addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+  sec.querySelectorAll<HTMLElement>('.svc').forEach((row) => {
+    row.addEventListener('pointerenter', (e) => {
+      if (!on) { x = tx = e.clientX; y = ty = e.clientY; }
+      on = true; box.classList.add('is-on');
+      imgs.forEach((img, i) => img.classList.toggle('is-on', i === +row.dataset.i!));
+    });
+  });
+  sec.querySelector('.svc-list')!.addEventListener('pointerleave', () => { on = false; box.classList.remove('is-on'); });
+  whileVisible(sec, () => {
+    const dx = tx - x; x += dx * 0.12; y += (ty - y) * 0.12;
+    const w = box.offsetWidth, h = box.offsetHeight;
+    box.style.transform = `translate3d(${x - w / 2}px, ${y - h / 2}px, 0) rotate(${Math.max(-8, Math.min(8, dx * 0.04))}deg)`;
+  });
+}
+
+/* ---------- 3D tilt: card leans toward the pointer (max 7°), glare follows; eases back on leave ---------- */
+function initTilt() {
+  if (!matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.classList.add('is-tilt');
+      card.style.setProperty('--ry', `${(x - 0.5) * 14}deg`);
+      card.style.setProperty('--rx', `${(0.5 - y) * 14}deg`);
+      card.style.setProperty('--gx', `${x * 100}%`);
+      card.style.setProperty('--gy', `${y * 100}%`);
+    });
+    card.addEventListener('pointerleave', () => {
+      card.classList.remove('is-tilt');
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+    });
+  });
+}
+
 /* ---------- Footer marquee: 1 copy per ~32s; hover eases it to a crawl ---------- */
 function initFooterMarquee() {
   const box = document.querySelector<HTMLElement>('.f-logo');
@@ -142,6 +187,8 @@ initAppear();
 initPhilosophy();
 initFooter();
 initFooterMarquee();
+initServicePreview();
+initTilt();
 initNavFade();
 initMobileMenu();
 initCursor();
