@@ -151,7 +151,7 @@ main > * { width: 100%; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; height: 100vh; overflow: hidden; z-index: 2; transform-origin: 50% 50%; }
-.vg { position: absolute; inset: 0; height: 100vh; overflow: hidden; }
+.vg { position: absolute; inset: 0; height: 100vh; overflow: hidden; background: var(--paper); } /* light loading stage the film grows over */
 .vg-mask { position: absolute; inset: 0; overflow: hidden; clip-path: inset(50% round 2000px); opacity: 0; transform: translateZ(0); isolation: isolate; }
 /* navy wash keeps the white hero lettering readable over daytime footage */
 .vg-mask::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -164,8 +164,12 @@ main > * { width: 100%; }
   white-space: pre; position: relative; will-change: transform;
 }
 .hc { display: inline-block; opacity: .001; filter: blur(1px); transform: translateY(90px) skewY(2deg);
-  transition: transform 1s var(--ease-roll) var(--d), opacity 1s var(--ease-roll) var(--d), filter 1s var(--ease-roll) var(--d); }
+  transition: transform 1s var(--ease-roll) var(--d), opacity 1s var(--ease-roll) var(--d), filter 1s var(--ease-roll) var(--d), color .8s ease var(--d); }
 .hero-text.is-in .hc { opacity: 1; filter: none; transform: none; }
+/* loading: logo colours on the light stage; once the film opens (V3) the letters turn white one by one */
+.hw1 .hc { color: var(--ink); }
+.hw2 .hc { color: var(--terra); }
+.hero-text[data-v='3'] .hc { color: var(--cream); }
 .hero-text[data-v='2'] .hero-row, .hero-text[data-v='3'] .hero-row { gap: 0; justify-content: space-between; }
 .hero-text[data-v='3'] .hero-row { padding-top: 20px; }
 .hero-text[data-v='3'] .hw1 { position: absolute; left: var(--g48); top: max(10px, calc(var(--pw) * 10 / 1600)); z-index: 1; }
